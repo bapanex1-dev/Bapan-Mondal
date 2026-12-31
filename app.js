@@ -36,14 +36,37 @@ function sonaiReply(prompt) {
   return "ঠিক আছে। আমি এই কাজটি বুঝেছি। এর জন্য কী তথ্য বা ফাইল প্রয়োজন, তা দিন—আমি আপনাকে সম্পূর্ণ প্রস্তুত আউটপুট দেব।";
 }
 
+const chatHistory = [];
+
+async function requestSonai(text) {
+  chatHistory.push({ role: "user", content: text });
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHistory })
+    });
+    if (response.ok) {
+      const result = await response.json();
+      chatHistory.push({ role: "assistant", content: result.text });
+      return result.text;
+    }
+  } catch {
+    // The static GitHub Pages build uses the local demonstration replies.
+  }
+  const fallback = sonaiReply(text);
+  chatHistory.push({ role: "assistant", content: fallback });
+  return fallback;
+}
+
 chatForm.addEventListener("submit", (event) => {
-  event.preventEvent || event.preventDefault();
+  event.preventDefault();
   const text = chatInput.value.trim();
   if (!text) return;
   if (chatMessages.querySelector(".welcome")) chatMessages.querySelector(".welcome").remove();
   addMessage(text, "user");
   chatInput.value = "";
-  window.setTimeout(() => addMessage(sonaiReply(text), "ai"), 350);
+  window.setTimeout(async () => addMessage(await requestSonai(text), "ai"), 350);
 });
 
 document.querySelectorAll(".suggestion").forEach((button) => {
@@ -102,9 +125,9 @@ function loadPhoto(file) {
 document.querySelector("#choosePhoto").addEventListener("click", () => photoInput.click());
 photoInput.addEventListener("change", () => loadPhoto(photoInput.files[0]));
 const dropZone = document.querySelector("#dropZone");
-dropZone.addEventListener("dragover", (event) => event.preventEvent || event.preventDefault());
+dropZone.addEventListener("dragover", (event) => event.preventDefault());
 dropZone.addEventListener("drop", (event) => {
-  event.preventEvent || event.preventDefault();
+  event.preventDefault();
   loadPhoto(event.dataTransfer.files[0]);
 });
 
