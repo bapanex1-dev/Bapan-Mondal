@@ -156,9 +156,26 @@
           <article class="composer-card">
             <label>পোস্টের বিষয় <input id="postTopic" placeholder="যেমন: ঈদ উপলক্ষে বিশেষ ঘোষণা" /></label>
             <label>Post <textarea id="postText" placeholder="Facebook caption লিখুন বা Sonai দিয়ে তৈরি করুন"></textarea></label>
+            <label>Video <input id="facebookVideo" type="file" accept="video/mp4,video/quicktime,video/webm" /></label>
+            <div class="action-row">
+              <label>Type
+                <select id="facebookPostType">
+                  <option value="video">Regular video</option>
+                  <option value="reel">Reel</option>
+                </select>
+              </label>
+              <label>Privacy
+                <select id="facebookPrivacy">
+                  <option value="EVERYONE">Public</option>
+                  <option value="ALL_FRIENDS">Friends</option>
+                  <option value="SELF">Only me</option>
+                </select>
+              </label>
+            </div>
+            <label>Schedule <input id="facebookSchedule" type="datetime-local" /></label>
             <div class="action-row">
               <button class="secondary-button" id="generatePost">Generate</button>
-              <button class="primary-button" id="publishPost" disabled>Publish</button>
+              <button class="primary-button" id="publishPost">Publish Video</button>
             </div>
           </article>
         </div>

@@ -188,3 +188,49 @@ document.querySelector("#generatePost").addEventListener("click", () => {
   const topic = document.querySelector("#postTopic").value.trim() || "আজকের নতুন খবর";
   document.querySelector("#postText").value = `🌟 ${topic}\n\nআজকের এই বিশেষ মুহূর্তটি আমাদের সবার জন্য আনন্দ নিয়ে আসুক। আপনার মতামত কমেন্টে জানান—আমরা প্রতিটি কথার গুরুত্ব রাখি।\n\n#Sonai #Bangladesh`;
 });
+
+document.querySelector("#publishPost").addEventListener("click", async (event) => {
+  const fileInput = document.querySelector("#facebookVideo");
+  const caption = document.querySelector("#postText").value.trim();
+  const file = fileInput.files[0];
+  if (!file) {
+    alert("Facebook video upload করতে একটি video file নির্বাচন করুন।");
+    return;
+  }
+  if (!caption) {
+    alert("Video caption লিখুন।");
+    return;
+  }
+
+  event.currentTarget.disabled = true;
+  event.currentTarget.textContent = "Uploading...";
+  try {
+    const videoBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    const response = await fetch("/api/facebook/video", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        videoBase64,
+        filename: file.name,
+        mimeType: file.type,
+        caption,
+        postType: document.querySelector("#facebookPostType").value,
+        privacy: document.querySelector("#facebookPrivacy").value,
+        scheduledPublishTime: document.querySelector("#facebookSchedule").value
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Facebook upload failed");
+    alert("Facebook video post আপলোড request সফল।");
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    event.currentTarget.disabled = false;
+    event.currentTarget.textContent = "Publish Video";
+  }
+});

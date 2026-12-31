@@ -311,6 +311,14 @@ button { cursor: pointer; }
 .composer-card textarea { height: 110px; resize: vertical; }
 .composer-card input:focus, .composer-card textarea:focus { border-color: #555964; }
 .wide { width: 100%; }
+.composer-card select {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d0e12;
+  color: white;
+  padding: 0 9px;
+}
 
 @media (max-width: 760px) {
   .sidebar { width: 68px; padding-inline: 9px; }
