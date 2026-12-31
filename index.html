@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0c" />
+    <title>Sonai — Personal AI</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f05a36'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <button class="brand" data-page="chat" aria-label="Sonai home">
+        <span class="brand-mark">S</span>
+        <span>Sonai</span>
+      </button>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="chat">
+          <span class="nav-icon">✦</span>
+          <span>AI Chat</span>
+        </button>
+        <button class="nav-item" data-page="photo">
+          <span class="nav-icon">◫</span>
+          <span>ফটো এডিট</span>
+        </button>
+        <button class="nav-item" data-page="youtube">
+          <span class="nav-icon">▶</span>
+          <span>YouTube</span>
+        </button>
+        <button class="nav-item" data-page="facebook">
+          <span class="nav-icon">f</span>
+          <span>Facebook</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-button">
+          <span class="avatar">S</span>
+          <span class="profile-copy">
+            <strong>My Account</strong>
+            <small>Personal workspace</small>
+          </span>
+          <span class="dots">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <section class="page active" id="chat-page">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PERSONAL ASSISTANT</p>
+            <h1>কী করতে চাইছেন?</h1>
+          </div>
+          <button class="icon-button" id="clearChat" title="নতুন চ্যাট" aria-label="নতুন চ্যাট">＋</button>
+        </header>
+
+        <div class="chat-wrap">
+          <div class="chat-messages" id="chatMessages">
+            <div class="welcome">
+              <div class="sonai-orb">S</div>
+              <h2>আমি Sonai</h2>
+              <p>ফটো, ভিডিও, YouTube কিংবা Facebook—সব কাজের জন্য আমি প্রস্তুত।</p>
+            </div>
+          </div>
+
+          <div class="composer-area">
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="আজকের জন্য একটি YouTube ভিডিওর আইডিয়া দিন">ভিডিও আইডিয়া</button>
+              <button class="suggestion" data-prompt="একটি आकर्षণীয় Facebook পোস্ট লিখে দিন">Facebook পোস্ট</button>
+              <button class="suggestion" data-prompt="ফটো এডিটিং শুরু করতে চাই">ফটো এডিট করুন</button>
+            </div>
+            <form class="composer" id="chatForm">
+              <button type="button" class="attach-button" title="অ্যাটাচ করুন">＋</button>
+              <input id="chatInput" autocomplete="off" placeholder="Sonai-কে কিছু বলুন…" />
+              <button type="submit" class="send-button" aria-label="পাঠান">↑</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="photo-page">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PHOTO STUDIO</p>
+            <h1>ফটো এডিটর</h1>
+          </div>
+          <button class="download-button" id="downloadPhoto">Download ↓</button>
+        </header>
+
+        <div class="photo-workspace">
+          <aside class="tool-panel">
+            <div class="tool-heading">
+              <strong>Adjustments</strong>
+              <button id="resetPhoto">Reset</button>
+            </div>
+            <label>Brightness <input id="brightness" type="range" min="50" max="150" value="100" /><output>100%</output></label>
+            <label>Contrast <input id="contrast" type="range" min="50" max="150" value="100" /><output>100%</output></label>
+            <label>Saturation <input id="saturation" type="range" min="0" max="200" value="100" /><output>100%</output></label>
+            <label>Warmth <input id="warmth" type="range" min="-100" max="100" value="0" /><output>0</output></label>
+            <div class="action-row">
+              <button id="rotatePhoto" title="ঘোরান">↻</button>
+              <button id="flipPhoto" title="ফ্লিপ">⇆</button>
+            </div>
+          </aside>
+
+          <div class="canvas-area" id="dropZone">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <canvas id="photoCanvas"></canvas>
+            <div class="empty-photo" id="emptyPhoto">
+              <span class="upload-icon">↥</span>
+              <strong>একটি ফটো যোগ করুন</strong>
+              <small>PNG, JPG বা WebP</small>
+              <button id="choosePhoto">Browse Photo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="youtube-page">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SOCIAL COMMAND</p>
+            <h1>YouTube Studio</h1>
+          </div>
+          <button class="primary-button" id="youtubeConnect">Connect Account</button>
+        </header>
+        <div class="social-grid">
+          <article class="social-card">
+            <div class="card-head"><span class="youtube-symbol">▶</span><div><strong>YouTube Channel</strong><small id="youtubeStatus">Not connected</small></div></div>
+            <div class="stat-row"><div><strong>—</strong><small>Subscribers</small></div><div><strong>—</strong><small>Views</small></div><div><strong>—</strong><small>Videos</small></div></div>
+          </article>
+          <article class="composer-card">
+            <label>ভিডিওর বিষয় <input id="videoTopic" placeholder="যেমন: একদিনের রেসিপি" /></label>
+            <label>Title <input id="videoTitle" placeholder="AI দিয়ে তৈরি title…" /></label>
+            <label>Description <textarea id="videoDescription" placeholder="Description লিখুন বা AI দিয়ে তৈরি করুন"></textarea></label>
+            <button class="primary-button wide" id="generateVideo">Generate with Sonai</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="facebook-page">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SOCIAL COMMAND</p>
+            <h1>Facebook Studio</h1>
+          </div>
+          <button class="primary-button" id="facebookConnect">Connect Account</button>
+        </header>
+        <div class="social-grid">
+          <article class="social-card">
+            <div class="card-head"><span class="facebook-symbol">f</span><div><strong>Facebook Page</strong><small id="facebookStatus">Not connected</small></div></div>
+            <div class="stat-row"><div><strong>—</strong><small>Followers</small></div><div><strong>—</strong><small>Reach</small></div><div><strong>—</strong><small>Posts</small></div></div>
+          </article>
+          <article class="composer-card">
+            <label>পোস্টের বিষয় <input id="postTopic" placeholder="যেমন: ঈদ উপলক্ষে বিশেষ ঘোষণা" /></label>
+            <label>Post <textarea id="postText" placeholder="Facebook caption লিখুন বা Sonai দিয়ে তৈরি করুন"></textarea></label>
+            <div class="action-row">
+              <button class="secondary-button" id="generatePost">Generate</button>
+              <button class="primary-button" id="publishPost" disabled>Publish</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
